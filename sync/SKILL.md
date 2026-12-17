@@ -34,6 +34,15 @@ Human words in blockquotes, AI words in plain text.
 
 The test: could someone who wasn't here feel what this exchange was like?
 
+**What the script writes besides your two voices** (Claude Code; each is labelled, so nothing reads as something one of you said):
+
+- **A slash command you typed** is kept as your turn, with the words after it (`/pickup the task doc`). A message that only mentions a command is an ordinary message and is kept whole.
+- **A sub-agent's report** goes in where it arrived, under `### ⌁ Agent report: {what the agent was launched to do}`, in an indented block. It is thinking done on your behalf, and nothing else keeps it. A long fan-out can make a log long.
+- **The summary the app writes when it compacts a long conversation** sits under `### ⟲ Context compacted here`, quoted and marked as the app's words. A note the app leaves when it stops a reply is kept as `*(app note)*`.
+- **A message you sent while the AI was mid-turn** lands where it arrived, marked `*(sent mid-turn)*`.
+
+**Every run ends with a count: `Your messages: X of Y in the LOG`.** If the two numbers differ, a ⚠️ line follows: the script dropped something of yours, so check before trusting the capture. When agents ran, the line before it says how many reports were written.
+
 ---
 
 ## Why compression is the enemy
@@ -106,6 +115,8 @@ python3 .claude/skills/sync/extract-session.py sessions/2026-02-07-pricing-rethi
 - **Which session it extracts:** the `session_id` in the file's YAML if there is one; otherwise the session you're running it from (Claude Code tells it); otherwise the most recently active one, and it says when it's guessing. Whichever it uses gets written into the file's YAML, so every later refresh of that file stays on the same session.
 
 That's what makes `/sync` safe to run as many times as you like: every run extracts the entire session from the start and **replaces** the LOG, so it always matches the session, never a stack of copies.
+
+**If the desktop app continued your conversation in a new transcript** (it does this sometimes, and the session gets a new id), the script follows the chain by itself and writes one log for the whole conversation, with `### ⑂ Transcript forked here` at the seam. So before making a new session file, check whether this conversation already has one: `python3 .claude/skills/sync/extract-session.py --ancestors SESSION_ID` prints the earlier ids, and if a file in `sessions/` records one of them, sync into that file. If the script prints a ⚠️ about an older file, follow the command it gives you.
 
 **The one rule**: let the script write the file. Don't read its output and rewrite it; that's compression sneaking in through a different door. The script moves bytes, not summaries.
 

@@ -112,6 +112,8 @@ You're a thought partner here, with infrastructure to match.
 
 [Raw-Clauding](https://maven.com/snackerman/raw-claude) is a method for thinking with AI developed by [Laura Esquibel Ackerman](https://www.linkedin.com/in/lauraesquibelackerman/). These skills are part of a larger system grown out of daily partnership with Claude since 2024, but they work with any AI.
 
+These nine skills are the place to start. The full system they come from, with setup, a library and the rest, is at [raw-clauding](https://github.com/lsnackerman/raw-clauding), for when you want more.
+
 *How we all show up shapes what shows up (with AI and each other).*
 
 ---
